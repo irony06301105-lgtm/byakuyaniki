@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>白夜ニキ大事度診断</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #111;
+  color: #fff;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+}
+.question {
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 1px solid #444;
+  border-radius: 10px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  font-size: 18px;
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #222;
+}
+</style>
+</head>
+<body>
+
+<h1>🌙 白夜ニキ大事度診断</h1>
+
+<form id="quiz">
+
+<div class="question">
+<p>Q1. 白夜ニキから連絡がきたら？</p>
+<label><input type="radio" name="q1" value="3"> 秒で返す</label><br>
+<label><input type="radio" name="q1" value="2"> できるだけ早く返す</label><br>
+<label><input type="radio" name="q1" value="1"> 気づいたら返す</label><br>
+<label><input type="radio" name="q1" value="0"> 気分で無視</label>
+</div>
+
+<div class="question">
+<p>Q2. 白夜ニキが落ち込んでたら？</p>
+<label><input type="radio" name="q2" value="3"> 何時間でも話聞く</label><br>
+<label><input type="radio" name="q2" value="2"> とりあえず心配して話す</label><br>
+<label><input type="radio" name="q2" value="1"> 軽く励ますだけ</label><br>
+<label><input type="radio" name="q2" value="0"> へーで終わる</label>
+</div>
+
+<div class="question">
+<p>Q3. 周りの人が白夜ニキの悪口を言っていたら？</p>
+<label><input type="radio" name="q3" value="3"> ちゃんと止める or しっかりかばう</label><br>
+<label><input type="radio" name="q3" value="2"> 軽くフォローする</label><br>
+<label><input type="radio" name="q3" value="1"> 聞き流す</label><br>
+<label><input type="radio" name="q3" value="0"> 一緒に乗る</label>
+</div>
+
+<div class="question">
+<p>Q4. 白夜ニキの誕生日は？</p>
+<label><input type="radio" name="q4" value="3"> 絶対覚えてる＋祝う</label><br>
+<label><input type="radio" name="q4" value="2"> 覚えてたら祝う</label><br>
+<label><input type="radio" name="q4" value="1"> 忘れがち</label><br>
+<label><input type="radio" name="q4" value="0"> 知らない</label>
+</div>
+
+<div class="question">
+<p>Q5. 白夜ニキが困ってたら？</p>
+<label><input type="radio" name="q5" value="3"> 自分の予定削ってでも助ける</label><br>
+<label><input type="radio" name="q5" value="2"> できる範囲で助ける</label><br>
+<label><input type="radio" name="q5" value="1"> 時間あれば</label><br>
+<label><input type="radio" name="q5" value="0"> 基本スルー</label>
+</div>
+
+<div class="question">
+<p>Q6. 白夜ニキの話は？</p>
+<label><input type="radio" name="q6" value="3"> ちゃんと聞くし覚えてる</label><br>
+<label><input type="radio" name="q6" value="2"> だいたい聞いてる</label><br>
+<label><input type="radio" name="q6" value="1"> 流し気味</label><br>
+<label><input type="radio" name="q6" value="0"> ほぼ聞いてない</label>
+</div>
+
+<div class="question">
+<p>Q7. 連絡取らなくなったら？</p>
+<label><input type="radio" name="q7" value="3"> 自分からすぐ連絡</label><br>
+<label><input type="radio" name="q7" value="2"> そのうち連絡</label><br>
+<label><input type="radio" name="q7" value="1"> 気が向いたら</label><br>
+<label><input type="radio" name="q7" value="0"> そのままでいい</label>
+</div>
+
+<div class="question">
+<p>Q8. 白夜ニキの評価は？</p>
+<label><input type="radio" name="q8" value="3"> めちゃ大事</label><br>
+<label><input type="radio" name="q8" value="2"> 大事な友達</label><br>
+<label><input type="radio" name="q8" value="1"> 普通</label><br>
+<label><input type="radio" name="q8" value="0"> 別に</label>
+</div>
+
+<div class="question">
+<p>Q9. 夜中に助けてと言われたら？</p>
+<label><input type="radio" name="q9" value="3"> 即対応</label><br>
+<label><input type="radio" name="q9" value="2"> 電話する</label><br>
+<label><input type="radio" name="q9" value="1"> 起きてたら</label><br>
+<label><input type="radio" name="q9" value="0"> スルー</label>
+</div>
+
+<div class="question">
+<p>Q10. どこまでできる？</p>
+<label><input type="radio" name="q10" value="3"> かなり無理できる</label><br>
+<label><input type="radio" name="q10" value="2"> そこそこ</label><br>
+<label><input type="radio" name="q10" value="1"> あまり無理したくない</label><br>
+<label><input type="radio" name="q10" value="0"> 無理</label>
+</div>
+
+<button type="button" onclick="calculate()">診断する</button>
+
+</form>
+
+<div id="result" class="result"></div>
+
+<script>
+function calculate() {
+  let score = 0;
+  for (let i = 1; i <= 10; i++) {
+    let q = document.querySelector('input[name="q'+i+'"]:checked');
+    if (!q) {
+      alert("全部答えてね！");
+      return;
+    }
+    score += parseInt(q.value);
+  }
+
+  let resultText = "";
+
+  if (score >= 25) {
+    resultText = "🌟 神レベル（依存級）\n白夜ニキ最優先レベル";
+  } else if (score >= 18) {
+    resultText = "🔥 ガチ大事な人\n信頼関係しっかり";
+  } else if (score >= 10) {
+    resultText = "🙂 まあまあ\n優先度は普通";
+  } else {
+    resultText = "❄️ 危険ライン\nあんまり大事にされてないかも";
+  }
+
+  document.getElementById("result").innerText =
+    "あなたの点数: " + score + "点\n\n" + resultText;
+}
+</script>
+
+</body>
+</html>
